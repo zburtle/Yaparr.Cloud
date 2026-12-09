@@ -99,6 +99,8 @@ internal static class AdminPages
         td { padding: 12px 20px; border-bottom: 1px solid var(--line); vertical-align: middle; white-space: nowrap; }
         tr:last-child td { border-bottom: 0; }
         td.actions { white-space: nowrap; text-align: right; }
+        td.wraps { white-space: normal; }
+        pre.log { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 70vh; overflow: auto; padding: 12px; margin: 8px 0 18px; border: 1px solid var(--line); border-radius: 8px; background: var(--field); font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
         td.actions form { display: inline; margin: 0; }
         /* The table of accounts fits the card instead of scrolling: its cells take two or three short lines, and the buttons wrap. */
         table.accounts { min-width: 0; }
@@ -172,7 +174,7 @@ internal static class AdminPages
         {{(user == null ? "" : $"""
         <div class="top"><div>
         <a class="brand" href="/admin">{Logo}Yaparr cloud <span>Admin</span></a>
-        <div class="who">{E(user)}
+        <div class="who"><a href="/admin/logs">Logs</a>{E(user)}
         <form method="post" action="/admin/logout">{Token(csrf ?? "")}<button class="btn secondary small" type="submit">Sign out</button></form></div>
         </div></div>
         """)}}

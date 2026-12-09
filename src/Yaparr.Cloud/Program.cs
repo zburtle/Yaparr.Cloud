@@ -50,6 +50,7 @@ builder.Services.AddSingleton<IPushSender>(_ =>
 });
 builder.Services.AddSingleton<WakeLimiter>();
 builder.Services.AddSingleton<WriteLimiter>();
+builder.Services.AddSingleton<LogReportStore>();
 builder.Services.AddSingleton<LoginFlow>();
 builder.Services.AddSingleton<SignInHandoff>();
 builder.Services.AddSingleton<LoginLimiter>();
@@ -308,6 +309,7 @@ app.MapKeep(options);
 app.MapGateway(options);
 app.MapAccountApi(options);
 app.MapMail(options);
+app.MapLogReports(options);
 foreach (var plugin in plugins.Plugins) plugin.MapEndpoints(app, options);
 
 // ---- the backup, for an app that is signed in (Authorization: Bearer <token>) ----

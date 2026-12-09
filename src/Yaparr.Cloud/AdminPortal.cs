@@ -127,6 +127,8 @@ public static class AdminPortal
             return Html(http, AdminPages.Result($"Removed {name}", hadBackup ? "Its backup was deleted." : "It had no backup."));
         })).DisableAntiforgery();
 
+        admin.MapLogReportPages(options);
+
         // ---- signup codes ----
 
         admin.MapPost("/codes/add", (HttpContext http, IAccounts accounts, AdminSessions sessions, ISignupCodes codes) => Post(http, accounts, sessions, (session, form) =>

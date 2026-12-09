@@ -49,6 +49,8 @@ services:
       Service__Mail__Password: "${MAIL_PASSWORD:-}"
       Service__Mail__From: "${MAIL_FROM:-}"
       Service__Mail__FromName: "${MAIL_FROM_NAME:-Yaparr Cloud}"
+      # Log reports from people's apps (README, "Log reports"): off unless LOG_REPORTS=true in .env. Read them in the admin portal, under Logs.
+      Service__LogReports: "${LOG_REPORTS:-false}"
       # Service__KeepVersions: "3"      # the newest versions always kept ...
       # Service__KeepDays: "7"          # ... and the newest of each of this many days
       # Service__WritesPerHour: "12"

@@ -155,6 +155,27 @@ public sealed class ServiceOptions
 
     public int KeepUploadsPerDay { get; set; } = 5000;
 
+    // ---- log reports from the apps (see LogReportApi) ----
+
+    /// <summary>Whether people's apps may send log reports here (<c>POST /v1/logs</c>). Off by default: it takes uploads from anyone.</summary>
+    public bool LogReports { get; set; }
+
+    /// <summary>How many days a report is kept (14).</summary>
+    public int LogReportKeepDays { get; set; } = 14;
+
+    /// <summary>The largest report accepted, compressed (1048576, 1 MiB), and unpacked (5242880, 5 MiB).</summary>
+    public int LogReportMaxBytes { get; set; } = 1_048_576;
+
+    public int LogReportMaxUnpackedBytes { get; set; } = 5_242_880;
+
+    /// <summary>How many reports one address may send in an hour (60).</summary>
+    public int LogReportsPerHour { get; set; } = 60;
+
+    /// <summary>How many reports are held at most (2000), and how many bytes of them (209715200, 200 MiB). The oldest go first.</summary>
+    public int LogReportMaxCount { get; set; } = 2000;
+
+    public long LogReportMaxTotalBytes { get; set; } = 209_715_200;
+
     // ---- the UDP gateway (see the README, "UDP gateway") ----
 
     /// <summary>Whether the service carries UDP datagrams for devices on networks that block UDP. Off by default: it uses the service's bandwidth.</summary>

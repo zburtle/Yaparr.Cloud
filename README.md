@@ -240,6 +240,14 @@ Accounts (email addresses, password hashes, token hashes, passes, the admin flag
 - A per-account storage quota, if one is wanted.
 - Other ways to sign in (a passkey, single sign-on): the app would not change, since it only sees the browser come back.
 
+## Log reports
+
+Yaparr can send its logs to whoever runs the service, for people who turn on **Send logs to the developer** in the app, so problems with calls and screen sharing can be looked into without asking for them. Off unless `Service__LogReports` is true (`LOG_REPORTS=true` in `.env`).
+
+- `POST /v1/logs` takes a gzip-compressed JSON report (the format is in the app's `docs/log-reports.md`), with no account: 204 when kept, 400 if it is not a report, 413 if it is over 1 MiB compressed or 5 MiB unpacked, 429 after 60 in an hour from one address. The address is used for that limit and not stored.
+- Read them in the admin portal under **Logs** (`/admin/logs`): newest first, with what happened and what the person said, each one viewable, downloadable and deletable. So the portal needs an admin (`accounts admin you@example.com`).
+- They are files in `log-reports` in the data folder (also when a database and a bucket are used), deleted after 14 days, and never more than 2000 reports or 200 MiB. The limits are the `LogReport...` settings in `ServiceOptions`.
+
 ## Running it with Docker
 
 **The whole setup, from a new DigitalOcean droplet to friends signing up, is in [docs/setup-guide.md](docs/setup-guide.md).**
